@@ -24,13 +24,11 @@ Get your API token at [dashboard.audd.io](https://dashboard.audd.io). The first 
 
 ### Claude Code
 
-In a Claude Code session:
-
-```text
-/plugin install audd --marketplace AudDMusic/audd-agent-plugin
+```sh
+claude plugin install audd --marketplace AudDMusic/audd-agent-plugin
 ```
 
-Then run `/mcp` to sign in to AudD in your browser. For the CLI variant, install `audd-cli` instead of `audd`. From your shell, the same install is `claude plugin install audd --marketplace AudDMusic/audd-agent-plugin`.
+Then start Claude Code and run `/mcp` to sign in to AudD in your browser. For the CLI variant, install `audd-cli` instead of `audd`. Inside a session, the same install is `/plugin marketplace add AudDMusic/audd-agent-plugin`, then `/plugin install audd@audd`.
 
 ### VS Code with GitHub Copilot
 
