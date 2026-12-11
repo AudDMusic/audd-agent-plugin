@@ -11,5 +11,10 @@
   "homepage": "https://docs.audd.io/cli",
   "repository": "https://github.com/AudDMusic/audd-agent-plugin",
   "license": "MIT",
+  "icon": "./assets/audd-icon.png",
+  "documentationUrl": "https://docs.audd.io/cli",
+  "supportUrl": "https://github.com/AudDMusic/audd-agent-plugin/issues",
+  "privacyPolicyUrl": "https://audd.io/privacy/",
+  "termsOfServiceUrl": "https://audd.io/terms/",
   "keywords": ["audd", "music-recognition", "audio", "mcp", "cli"]
 }

@@ -123,6 +123,7 @@ Then sign in with `audd login`, or store a token with `audd config set token you
 | `.claude-plugin/marketplace.json` | Claude Code, VS Code, Copilot CLI |
 | `.agents/plugins/marketplace.json` | Codex |
 | `gemini-extension.json` | Gemini CLI |
+| `assets/audd-icon.png` | plugin directories, as the listing's icon |
 | `plugins/audd-cli/` | the same set for the `audd-cli` plugin |
 
 ## Links
