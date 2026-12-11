@@ -1,0 +1,15 @@
+{
+  "name": "audd-cli",
+  "displayName": "AudD (CLI)",
+  "version": "1.0.0",
+  "description": "AudD music recognition for coding agents: a skill for the AudD API and SDKs, and the AudD CLI as a local MCP server (audd mcp). Needs the audd CLI installed.",
+  "author": {
+    "name": "AudD, LLC",
+    "email": "api@audd.io",
+    "url": "https://audd.io"
+  },
+  "homepage": "https://docs.audd.io/cli",
+  "repository": "https://github.com/AudDMusic/audd-agent-plugin",
+  "license": "MIT",
+  "keywords": ["audd", "music-recognition", "audio", "mcp", "cli"]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "audd",
+  "owner": {
+    "name": "AudD, LLC",
+    "email": "api@audd.io"
+  },
+  "description": "AudD plugins for coding agents: music recognition with the AudD API, SDKs, and MCP server.",
+  "plugins": [
+    {
+      "name": "audd",
+      "source": "./",
+      "description": "AudD music recognition for coding agents: a skill for the AudD API and SDKs, and the AudD MCP server at mcp.audd.io (usage, API token, plans, docs, and one-off recognition by URL).",
+      "category": "development"
+    },
+    {
+      "name": "audd-cli",
+      "source": "./plugins/audd-cli",
+      "description": "AudD music recognition for coding agents: a skill for the AudD API and SDKs, and the AudD CLI as a local MCP server (audd mcp). Needs the audd CLI installed.",
+      "category": "development"
+    }
+  ]
+}

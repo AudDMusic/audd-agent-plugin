@@ -1,0 +1,32 @@
+{
+  "name": "audd",
+  "interface": {
+    "displayName": "AudD"
+  },
+  "plugins": [
+    {
+      "name": "audd",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/AudDMusic/audd-agent-plugin.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "audd-cli",
+      "source": {
+        "source": "local",
+        "path": "./plugins/audd-cli"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
