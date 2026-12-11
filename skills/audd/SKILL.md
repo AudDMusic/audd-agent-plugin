@@ -1,6 +1,6 @@
 ---
 name: audd
-description: AudD is a music recognition HTTP API. Send audio (a URL, a file, or raw bytes) and get back the artist, title, album, release date, label, and optional provider metadata (Apple Music, Spotify, Deezer, MusicBrainz) for the matched song. Use it when a task involves identifying music: naming the song in a clip, finding every track in a long file such as a video, a broadcast or a DJ set, monitoring a radio station or a live stream for the songs it plays, or adding the AudD API, an AudD SDK, the AudD CLI or the AudD MCP server to a project.
+description: "AudD is a music recognition HTTP API. Send audio (a URL, a file, or raw bytes) and get back the artist, title, album, release date, label, and optional provider metadata (Apple Music, Spotify, Deezer, MusicBrainz) for the matched song. Use it when a task involves identifying music: naming the song in a clip, finding every track in a long file such as a video, a broadcast or a DJ set, monitoring a radio station or a live stream for the songs it plays, or adding the AudD API, an AudD SDK, the AudD CLI or the AudD MCP server to a project."
 metadata:
   homepage: https://audd.io
   docs: https://docs.audd.io
