@@ -1,10 +1,11 @@
 # AudD plugin for coding agents
 
-Add music recognition to a project with your coding agent. This plugin gives the agent [AudD](https://audd.io)'s own guide to the music recognition API and its SDKs, and connects it to your AudD account through the AudD MCP server.
+Add music recognition to a project with your coding agent, or have it recognize the music in your own files. This plugin gives the agent [AudD](https://audd.io)'s own guide to the music recognition API and its SDKs and the steps for recognizing music in files, and connects it to your AudD account through the AudD MCP server.
 
 ## What the agent gets
 
 - **The `audd` skill.** AudD's agent guide, the same text as [docs.audd.io/skill.md](https://docs.audd.io/skill.md): which SDK to install for the project's language, the smallest working call, what a result looks like, and the mistakes agents make most, such as treating `result: null` as an error (it means no song matched) or calling the enterprise endpoint without `limit`.
+- **The `audd-recognize-files` skill.** The steps for recognizing music in files on your machine with the [AudD CLI](https://docs.audd.io/cli): a tracklist with start times for a DJ set or a radio show, the songs in a video or a media folder before you publish it, a folder of untagged songs as a CSV. The agent first works out how many requests the job takes, without spending any, tells you that number and what your account has left, and scans only after you agree. Its report gives each song with its position in your file, and says that no match is not a clearance.
 - **The AudD MCP server.** The agent can check your usage, read or rotate your API token, look up plans, read the API docs, and make one-off API calls by audio URL on your account's quota. You sign in with your AudD account and approve the permissions it asks for. Payment tools only return a Stripe link for you to open and approve in a browser; nothing is charged automatically.
 
 The repository has two plugins. Install one of them:
@@ -67,7 +68,7 @@ mkdir -p ~/.cursor/plugins/local
 git clone https://github.com/AudDMusic/audd-agent-plugin ~/.cursor/plugins/local/audd
 ```
 
-Run **Developer: Reload Window**, then open **Customize** and check that the `audd` skill and MCP server appear. For the CLI variant, copy the `plugins/audd-cli` folder of this repository to `~/.cursor/plugins/local/audd-cli` instead. On Enterprise plans, an admin has to allow local plugin imports.
+Run **Developer: Reload Window**, then open **Customize** and check that the `audd` and `audd-recognize-files` skills and the MCP server appear. For the CLI variant, copy the `plugins/audd-cli` folder of this repository to `~/.cursor/plugins/local/audd-cli` instead. On Enterprise plans, an admin has to allow local plugin imports.
 
 ### Codex
 
@@ -110,14 +111,16 @@ Then sign in with `audd login`, or store a token with `audd config set token you
 
 ## Permissions
 
-- The only server in `audd` is `https://mcp.audd.io`; `audd-cli` runs `audd mcp` on your machine. The skill is Markdown only.
+- The only server in `audd` is `https://mcp.audd.io`; `audd-cli` runs `audd mcp` on your machine. The skills are Markdown only.
+- With the `audd-recognize-files` skill the agent runs the AudD CLI in your shell. When `audd` is not installed it uses `npx -y @audd/cli` or `uvx audd-cli`, which download the CLI from npm or PyPI. The skill tells the agent to show you the number of requests and wait for your yes before any scan that takes more than one.
 - When you sign in, grant only the scopes the work needs. Keep tool-call confirmation on for `rotate_api_token` (the old token stops working at once), the payment tools, and `make_api_request`, which spends your quota and can change your stream settings.
 
 ## Files
 
 | Path | Read by |
 |---|---|
-| `skills/audd/SKILL.md` | every agent above: the skill, a copy of [docs.audd.io/skill.md](https://docs.audd.io/skill.md) |
+| `skills/audd/SKILL.md` | every agent above: the `audd` skill, a copy of [docs.audd.io/skill.md](https://docs.audd.io/skill.md) |
+| `skills/audd-recognize-files/SKILL.md` | every agent above: the steps for recognizing music in files with the AudD CLI |
 | `plugin.json`, `mcp.json` | Agent Plugins clients: VS Code, Copilot CLI, Cursor, Codex |
 | `.claude-plugin/plugin.json`, `.mcp.json` | Claude Code |
 | `.claude-plugin/marketplace.json` | Claude Code, VS Code, Copilot CLI |

@@ -1,7 +1,7 @@
 {
   "name": "audd",
-  "version": "1.0.1",
-  "description": "AudD music recognition for coding agents: a skill for the AudD API and SDKs, and the AudD MCP server at mcp.audd.io (usage, API token, plans, docs, and one-off recognition by URL).",
+  "version": "1.1.0",
+  "description": "AudD music recognition for coding agents: skills for the AudD API and SDKs and for recognizing music in files (tracklists, music checks before publishing), and the AudD MCP server at mcp.audd.io (usage, API token, plans, docs, and one-off recognition by URL).",
   "mcpServers": {
     "audd": {
       "httpUrl": "https://mcp.audd.io"

@@ -134,7 +134,12 @@ function check(file) {
 
 const files = process.argv.slice(2);
 if (!files.length) {
-  for (const path of ['../skills/audd/SKILL.md', '../plugins/audd-cli/skills/audd/SKILL.md']) {
+  for (const path of [
+    '../skills/audd/SKILL.md',
+    '../skills/audd-recognize-files/SKILL.md',
+    '../plugins/audd-cli/skills/audd/SKILL.md',
+    '../plugins/audd-cli/skills/audd-recognize-files/SKILL.md',
+  ]) {
     files.push(fileURLToPath(new URL(path, import.meta.url)));
   }
 }

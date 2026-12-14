@@ -92,8 +92,8 @@ Enterprise-only fields (Startup plan or higher):
 The full per-language field index lives in each SDK doc — for example,
 [Python's "What you get back" section](https://docs.audd.io/sdks/python.md).
 
-The five things agents get wrong
---------------------------------
+The six things agents get wrong
+-------------------------------
 
 1. **`status=="success"` with `result=null` means no match.** Don't error on
    this — it's a normal outcome. Handle it explicitly.
@@ -111,12 +111,22 @@ The five things agents get wrong
    hours on one call. Set `limit=1` during development and tighten only when
    you understand the cost.
 
-4. **Provider metadata is opt-in.** `apple_music`/`spotify`/etc. blocks are
+4. **Get the user's yes before you spend more than one request.** One
+   request is one file on the standard endpoint and 12 seconds of audio on
+   the enterprise endpoint, so an hour-long file is 300 requests. Before a
+   scan, a folder, or any other job that takes more than one, tell the user
+   how many requests it takes and how many the account has left
+   (`get_usage_stats` over MCP, or `audd usage`), and start only after they
+   say yes. Fitting inside the allowance is not a yes, a `limit` is a cap
+   and not a yes, and a note sent while the job is already running is not
+   a yes.
+
+5. **Provider metadata is opt-in.** `apple_music`/`spotify`/etc. blocks are
    `null` unless you pass them in `return`. The `song_link` (lis.tn) URL is
    always present and works as a universal one-link-for-all-providers
    fallback.
 
-5. **The test token is for hello-worlds only.** 10 requests/day, standard
+6. **The test token is for hello-worlds only.** 10 requests/day, standard
    endpoint only. It doesn't work on enterprise, doesn't work on streams.
    Use a real token from [dashboard.audd.io](https://dashboard.audd.io) for
    anything beyond a one-off.
@@ -259,6 +269,8 @@ With a shell, `audd` (`npx @audd/cli`, `uvx audd-cli`, or
 `audd recognize <file> --enterprise --limit N`, `audd streams ...`, and
 `audd usage`. Piped output is JSON with `"schema_version": 1`; errors are JSON
 on stderr with a `hint`; commands that could spend many requests need an
-explicit limit and `--yes` without a terminal. Set the token with
+explicit limit and, without a terminal, `--yes`. Add `--yes` only after the
+user has agreed to the plan; `--dry-run` prints the plan and spends
+nothing. Set the token with
 `AUDD_API_TOKEN`, or have the user run `audd login`. `audd agent-setup`
 writes a skill or rules file for your coding agent. Docs: https://docs.audd.io/cli.md
