@@ -100,10 +100,20 @@ The repository root and `plugins/audd-cli` are [Agent Plugins 1.0](https://agent
 
 ## Install the AudD CLI (for `audd-cli`)
 
+You can install it in one of these ways:
+
 ```sh
-npm install -g @audd/cli                 # Node.js
-pipx install audd-cli                    # Python (or: uv tool install audd-cli)
-brew install auddmusic/tap/audd          # macOS
+# Node.js
+npm install -g @audd/cli
+
+# Python, with pipx or uv
+pipx install audd-cli
+uv tool install audd-cli
+
+# macOS
+brew install auddmusic/tap/audd
+
+# Go
 go install github.com/AudDMusic/audd-cli/cmd/audd@latest
 ```
 

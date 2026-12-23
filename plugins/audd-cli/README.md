@@ -10,13 +10,26 @@
 
 ## Before you install
 
-Install the `audd` CLI and sign in:
+Install the `audd` CLI in one of these ways:
 
 ```sh
-npm install -g @audd/cli                 # Node.js
-pipx install audd-cli                    # Python (or: uv tool install audd-cli)
-brew install auddmusic/tap/audd          # macOS
+# Node.js
+npm install -g @audd/cli
+
+# Python, with pipx or uv
+pipx install audd-cli
+uv tool install audd-cli
+
+# macOS
+brew install auddmusic/tap/audd
+
+# Go
 go install github.com/AudDMusic/audd-cli/cmd/audd@latest
+```
+
+Then sign in:
+
+```sh
 audd login
 ```
 
