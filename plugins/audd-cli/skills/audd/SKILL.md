@@ -25,9 +25,8 @@ or subscribe a long-running stream; AudD returns the artist, title, album,
 release date, label, a universal `song_link` to [lis.tn](https://lis.tn),
 and — optionally — typed metadata blocks from streaming providers.
 
-The HTTP API is small (six endpoint groups). There are 11 official SDKs
-that wrap it. Pick an SDK if your task language has one; fall back to plain
-HTTP otherwise.
+The HTTP API is small. There are 11 official SDKs that wrap it. Pick an SDK
+if your task language has one; fall back to plain HTTP otherwise.
 
 The first call (no setup, copy-pasteable)
 -----------------------------------------
@@ -143,6 +142,12 @@ If you need… (common scenarios)
   per source. Receive matches as POST callbacks to your URL.
 - **Receive stream events without exposing a callback URL** → set the
   account callback URL to `https://audd.tech/empty/`, then `GET /longpoll/`.
+- **Get the songs that were played on your streams earlier** →
+  `getStreamPlays` (every single play of the last 13 months), or
+  `getStreamReport` (how often each song was played, as JSON, CSV, or an
+  Excel file). The account needs a callback URL, or the plays aren't stored.
+- **Find out if your server gets the callbacks** → `sendTestCallback`, and
+  `getCallbackDeliveries` for the last 7 days.
 - **Match against your own audio catalog instead of the public DB** →
   custom-catalog upload, special access required (email api@audd.io).
 - **Get the streaming URL for any provider** → on a result, `apple_music.url`
@@ -152,15 +157,25 @@ If you need… (common scenarios)
 HTTP endpoints
 --------------
 
-The SDKs wrap these. Each line links to the reference page (HTML) and the
-markdown source.
+Each line links to the reference page (HTML) and the markdown source. The
+SDKs have a method for each of these, except for `getStreamPlays`,
+`getStreamReport`, `sendTestCallback`, `getCallbackDeliveries`, and `lookup`.
+Call those with the SDK's raw request, for example
+`audd.advanced.raw_request("getStreamPlays", {"radio_id": "1"})` in Python.
 
 - `POST https://api.audd.io/` — recognize a clip ([docs](https://docs.audd.io/) / [.md](https://docs.audd.io/.md))
 - `POST https://enterprise.audd.io/` — recognize a long file ([docs](https://docs.audd.io/enterprise) / [.md](https://docs.audd.io/enterprise.md))
 - `POST https://api.audd.io/setCallbackUrl/`, `/getCallbackUrl/`, `/addStream/`, `/getStreams/`, `/setStreamUrl/`, `/deleteStream/` — manage streams ([docs](https://docs.audd.io/streams) / [.md](https://docs.audd.io/streams.md))
 - `GET https://api.audd.io/longpoll/` — receive stream events without a callback URL ([docs](https://docs.audd.io/streams/#longpoll) / [.md](https://docs.audd.io/streams.md))
+- `POST https://api.audd.io/getStreamPlays/`, `/getStreamReport/` — past plays and airplay reports ([docs](https://docs.audd.io/streams/#past-plays-and-airplay-reports) / [.md](https://docs.audd.io/streams.md))
+- `POST https://api.audd.io/sendTestCallback/`, `/getCallbackDeliveries/` — check the callbacks ([docs](https://docs.audd.io/streams/#post-send-a-test-callback) / [.md](https://docs.audd.io/streams.md))
 - `POST https://api.audd.io/upload/` — upload to a custom catalog ([docs](https://docs.audd.io/upload_audio_endpoint) / [.md](https://docs.audd.io/upload_audio_endpoint.md))
 - `POST https://api.audd.io/findLyrics/` — lyrics search
+
+There's also `POST https://api.audd.io/lookup/`, which returns the data of a
+song for one `isrc`, `upc`, or `iswc`, without audio
+([docs](https://docs.audd.io/lookup) / [.md](https://docs.audd.io/lookup.md)).
+This data is not reflective of what AudD has for music recognition.
 
 The `return` form field accepts a comma-separated list of
 `apple_music`, `spotify`, `deezer`, `musicbrainz`. (`napster` is no
